@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { Mark, MoonIcon, SunIcon } from "./icons";
+import { Mark } from "./icons";
 import {
   RTL,
   copy,
@@ -27,7 +27,7 @@ import { footerTools, plusArchiveHref } from "./tools";
 const EXAMPLES = ["God of War", "Gran Turismo", "The Last of Us", "CUSA07820"];
 const REGION_FILTERS: Region[] = ["EU", "US", "JP", "Asia", "KR", "INT"];
 
-type Theme = "light" | "dark";
+type Theme = "light" | "dark" | "blue";
 
 function readLang(): Lang {
   try {
@@ -40,7 +40,8 @@ function readLang(): Lang {
 }
 
 function readTheme(): Theme {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  const value = document.documentElement.dataset.theme;
+  return value === "light" || value === "blue" ? value : "dark";
 }
 
 function applyLang(next: Lang) {
@@ -53,7 +54,7 @@ function applyTheme(next: Theme) {
   document.documentElement.dataset.theme = next;
   localStorage.setItem("consolecheat-theme", next);
   const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute("content", next === "light" ? "#f4f1eb" : "#07090e");
+  meta?.setAttribute("content", next === "light" ? "#f7f4ee" : next === "blue" ? "#050a14" : "#07090e");
 }
 
 function readQuery(): string {
@@ -224,18 +225,25 @@ export function App() {
                 </option>
               ))}
             </select>
-            <button
-              type="button"
-              aria-label={theme === "dark" ? t.themeLight : t.themeDark}
-              onClick={() => {
-                const next = theme === "dark" ? "light" : "dark";
-                setTheme(next);
-                applyTheme(next);
+            <label className="sr-only" htmlFor="theme">
+              {t.themeDark}
+            </label>
+            <select
+              id="theme"
+              value={theme}
+              onChange={(event) => {
+                const next = event.target.value;
+                if (next === "light" || next === "dark" || next === "blue") {
+                  setTheme(next);
+                  applyTheme(next);
+                }
               }}
-              className="inline-flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-fg"
+              className="h-11 rounded-lg border border-line bg-surface px-2 text-sm text-fg"
             >
-              {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-            </button>
+              <option value="dark">{t.themeDark}</option>
+              <option value="light">{t.themeLight}</option>
+              <option value="blue">{t.themeBlue}</option>
+            </select>
           </div>
         </div>
       </header>

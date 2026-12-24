@@ -14,14 +14,9 @@
       (function () {
         try {
           var s = localStorage.getItem("consolecheat-theme");
-          var t =
-            s === "light" || s === "dark"
-              ? s
-              : matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark";
+          var t = s === "light" || s === "dark" || s === "blue" ? s : matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
           document.documentElement.dataset.theme = t;
-          var c = t === "light" ? "#f4f1eb" : "#07090e";
+          var c = t === "light" ? "#f7f4ee" : t === "blue" ? "#050a14" : "#07090e";
           var m = document.querySelector('meta[name="theme-color"]');
           if (m) m.setAttribute("content", c);
         } catch (e) {
